@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Геодані району на карті</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; font-size: 14px; }
+    #map { position: absolute; top: 0; bottom: 0; left: 0; right: 320px; }
+    #panel { position: absolute; top: 0; bottom: 0; right: 0; width: 300px; padding: 0 10px; overflow-y: auto; }
+    h3 { margin: 14px 0 6px; }
+    #withinList { padding-left: 20px; }
+    .legend {
+      background: rgba(255, 255, 255, 0.92);
+      padding: 8px 10px;
+      border-radius: 6px;
+      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .legend-title { font-weight: bold; margin-bottom: 4px; }
+    .legend-row { display: flex; align-items: center; gap: 6px; }
+    .legend-box { display: inline-block; width: 12px; height: 12px; border: 2px solid; flex-shrink: 0; }
+    .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 1px solid #222; flex-shrink: 0; }
+    .legend-ring { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 2.5px solid #d90429; background: transparent; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+<div id="map"></div>
+<div id="panel">
+  <h3>Кластери закладів (DBSCAN)</h3>
+  <label>eps, м:
+    <select id="eps">
+      <option value="50">50</option>
+      <option value="75">75</option>
+      <option value="100" selected>100 (варіант №10)</option>
+      <option value="200">200</option>
+    </select>
+  </label>
+  <p id="clusterInfo"></p>
+
+  <h3>Об'єкти в радіусі</h3>
+  <label>Радіус, м: <input id="radius" type="number" value="300" min="10" step="10" style="width: 70px"></label>
+  <button id="university">Від університету</button>
+  <p>Або клацніть на карті, щоб обрати центр.</p>
+  <p id="withinInfo"></p>
+  <ol id="withinList"></ol>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
